@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Shuddh Food</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="/style.css">
+<script>tailwind.config={theme:{extend:{fontFamily:{display:['Playfair Display','serif']}}}}</script>
+</head>
+<body>
+<div id="cursor"></div><div id="cursor-ring"></div>
+<div id="toast"></div>
+<button id="back-top"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg></button>
+<a id="wa-btn" href="https://wa.me/919999999999" target="_blank">💬 WhatsApp</a>
+
+<div style="background:#0f1f3d;color:rgba(255,255,255,.85);font-size:11.5px;padding:8px;text-align:center;font-weight:500">🚀 Free Shipping above ₹999 &nbsp;·&nbsp; 🌿 100% Natural &nbsp;·&nbsp; ✅ FSSAI Certified</div>
+<nav id="navbar">
+  <div class="max-w-7xl mx-auto px-6 flex items-center justify-between gap-4" style="height:68px">
+    <a href="/" style="display:flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0">
+      <div class="logo-mark"><svg width="22" height="22" viewBox="0 0 100 100" fill="none"><path d="M50 5 C70 20,90 40,50 95 C10 40,30 20,50 5Z" fill="white" opacity=".9"/></svg></div>
+      <div style="line-height:1"><div class="font-display font-bold text-xl" style="color:#0f1f3d">Shuddh <span style="color:#1d6b45">Food</span></div><div style="font-size:9px;letter-spacing:3px;color:#c9922a;text-transform:uppercase;font-weight:600">★ Pure Promise ★</div></div>
+    </a>
+    <div class="hidden lg:flex items-center gap-7">
+      <a href="/" class="nav-link">Home</a>
+      <div class="nav-drop"><a href="/products" class="nav-link" style="display:flex;align-items:center;gap:3px">Products <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></a>
+        <div class="drop-menu"><a href="/products#dates"><span class="mi">🌙</span>Arabian Dates</a><a href="/products#salts"><span class="mi">🧂</span>Himalayan Salts</a><a href="/products#grains"><span class="mi">🌾</span>Grains</a><a href="/products#snacks"><span class="mi">🍬</span>Snacks</a><hr class="drop-divider"><a href="/products" style="color:#1d6b45;font-weight:600">View All →</a></div>
+      </div>
+      <a href="/about" class="nav-link">About</a>
+      <a href="/gifting" class="nav-link">Gifting</a>
+      <a href="/recipes" class="nav-link">Recipes</a>
+      <a href="/contact" class="nav-link active">Contact</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <a href="/products" class="shop-btn"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Shop Now<span id="cart-badge">0</span></a>
+      <button onclick="toggleMobile()" class="lg:hidden" style="width:36px;height:36px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:none;border:none;cursor:pointer"><span class="ham-line" id="h1"></span><span class="ham-line" id="h2"></span><span class="ham-line" id="h3" style="width:14px"></span></button>
+    </div>
+  </div>
+</nav>
+<div id="mobile-menu" style="position:fixed;inset-y:0;right:0;width:300px;z-index:4000;background:var(--cream);box-shadow:-4px 0 40px rgba(0,0,0,.12)">
+  <div style="padding:80px 32px 32px;display:flex;flex-direction:column;gap:20px">
+    <a href="/" class="font-display font-bold text-2xl no-underline" style="color:#0f1f3d">Home</a>
+    <a href="/products" class="font-display font-bold text-2xl no-underline" style="color:#0f1f3d">Products</a>
+    <a href="/about" class="font-display font-bold text-2xl no-underline" style="color:#0f1f3d">About</a>
+    <a href="/gifting" class="font-display font-bold text-2xl no-underline" style="color:#0f1f3d">Gifting</a>
+    <a href="/recipes" class="font-display font-bold text-2xl no-underline" style="color:#0f1f3d">Recipes</a>
+    <a href="/contact" class="font-display font-bold text-2xl no-underline" style="color:#1d6b45">Contact</a>
+    <a href="https://wa.me/919999999999" target="_blank" style="display:flex;align-items:center;gap:10px;background:#25d366;color:#fff;padding:12px 20px;border-radius:50px;font-weight:600;font-size:14px;text-decoration:none;margin-top:8px">💬 WhatsApp</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="noise" style="position:relative;padding:100px 24px;overflow:hidden;background:linear-gradient(135deg,#1d6b45,#0f1f3d);text-align:center">
+  <div style="position:absolute;inset:0;pointer-events:none"><div class="f-float" style="position:absolute;width:260px;height:260px;border-radius:50%;opacity:.1;background:radial-gradient(circle,white,transparent);top:-50px;left:8%"></div></div>
+  <div style="position:relative;max-width:600px;margin:0 auto">
+    <div style="font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#86efac;margin-bottom:16px">Get in Touch</div>
+    <h1 class="font-display font-black" style="font-size:clamp(3rem,8vw,5.5rem);color:#fff;line-height:1;margin-bottom:16px">Let's <em class="italic grad-text-gold">Talk</em></h1>
+    <p style="color:rgba(255,255,255,.7);font-size:1.05rem;line-height:1.75">Questions, bulk orders, partnerships — we'd love to hear from you.</p>
+  </div>
+</div>
+
+<!-- CONTACT SECTION -->
+<div style="max-width:1280px;margin:0 auto;padding:80px 24px">
+  <div class="grid lg:grid-cols-2 gap-16">
+
+    <!-- FORM -->
+    <div class="anim-left">
+      <h2 class="font-display font-bold" style="font-size:1.7rem;color:#0d0d0d;margin-bottom:28px">Send us a <em class="italic" style="color:#1d6b45">Message</em></h2>
+      <form onsubmit="submitContact(event)" style="display:flex;flex-direction:column;gap:14px">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          <input type="text" placeholder="Your Name *" required class="form-input" style="padding:13px 18px;border-radius:12px;border:1.5px solid #e5e7eb;font-size:14px;font-family:inherit;background:#fff">
+          <input type="email" placeholder="Email Address *" required class="form-input" style="padding:13px 18px;border-radius:12px;border:1.5px solid #e5e7eb;font-size:14px;font-family:inherit;background:#fff">
+        </div>
+        <input type="tel" placeholder="Phone / WhatsApp" class="form-input" style="padding:13px 18px;border-radius:12px;border:1.5px solid #e5e7eb;font-size:14px;font-family:inherit;background:#fff">
+        <select class="form-input" style="padding:13px 18px;border-radius:12px;border:1.5px solid #e5e7eb;font-size:14px;font-family:inherit;background:#fff;color:#374151">
+          <option>What's this about?</option>
+          <option>Product Enquiry</option>
+          <option>Corporate Gifting</option>
+          <option>Bulk Order</option>
+          <option>Partnership</option>
+          <option>Complaint / Feedback</option>
+          <option>Other</option>
+        </select>
+        <textarea placeholder="Your message..." rows="5" required class="form-input" style="padding:13px 18px;border-radius:12px;border:1.5px solid #e5e7eb;font-size:14px;font-family:inherit;background:#fff;resize:none"></textarea>
+        <button type="submit" style="padding:15px;border-radius:14px;font-weight:700;font-size:15px;background:linear-gradient(135deg,#1d6b45,#2d8a5c);color:#fff;border:none;cursor:pointer;font-family:inherit;transition:transform .2s,box-shadow .2s" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 24px rgba(29,107,69,.4)'" onmouseout="this.style.transform='none';this.style.boxShadow='none'">Send Message ✉️</button>
+      </form>
+    </div>
+
+    <!-- INFO -->
+    <div class="anim-right d1">
+      <h2 class="font-display font-bold" style="font-size:1.7rem;color:#0d0d0d;margin-bottom:28px">Other Ways to <em class="italic" style="color:#1d6b45">Reach Us</em></h2>
+      <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:32px">
+        <div style="display:flex;align-items:flex-start;gap:16px;background:#fff;border-radius:20px;padding:20px;box-shadow:0 2px 16px rgba(0,0,0,.07)">
+          <div style="width:46px;height:46px;border-radius:14px;background:#f0f9f4;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0">💬</div>
+          <div>
+            <div style="font-weight:600;font-size:14px;margin-bottom:4px">WhatsApp (Fastest)</div>
+            <a href="https://wa.me/919999999999" target="_blank" style="color:#1d6b45;font-size:14px;text-decoration:none">+91 99999 99999</a>
+            <div style="font-size:12px;color:#9ca3af;margin-top:3px">Typically replies within 1 hour</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:16px;background:#fff;border-radius:20px;padding:20px;box-shadow:0 2px 16px rgba(0,0,0,.07)">
+          <div style="width:46px;height:46px;border-radius:14px;background:#f0f9f4;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0">📧</div>
+          <div>
+            <div style="font-weight:600;font-size:14px;margin-bottom:4px">Email</div>
+            <a href="mailto:hello@shuddhfood.com" style="color:#1d6b45;font-size:14px;text-decoration:none">hello@shuddhfood.com</a>
+            <div style="font-size:12px;color:#9ca3af;margin-top:3px">We reply within 24 hours</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:16px;background:#fff;border-radius:20px;padding:20px;box-shadow:0 2px 16px rgba(0,0,0,.07)">
+          <div style="width:46px;height:46px;border-radius:14px;background:#f0f9f4;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0">📞</div>
+          <div>
+            <div style="font-weight:600;font-size:14px;margin-bottom:4px">Phone</div>
+            <span style="color:#374151;font-size:14px">+91 99999 99999</span>
+            <div style="font-size:12px;color:#9ca3af;margin-top:3px">Mon–Sat, 10am–6pm IST</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:16px;background:#fff;border-radius:20px;padding:20px;box-shadow:0 2px 16px rgba(0,0,0,.07)">
+          <div style="width:46px;height:46px;border-radius:14px;background:#f0f9f4;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0">📍</div>
+          <div>
+            <div style="font-weight:600;font-size:14px;margin-bottom:4px">Address</div>
+            <span style="color:#374151;font-size:14px">New Delhi, India — 110001</span>
+            <div style="font-size:12px;color:#9ca3af;margin-top:3px">Warehouse & registered office</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICK LINKS -->
+      <div style="border-radius:20px;padding:24px;background:linear-gradient(135deg,#f0f9f4,var(--cream))">
+        <div style="font-weight:600;font-size:14px;color:#0d0d0d;margin-bottom:14px">Quick Enquiry</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <a href="https://wa.me/919999999999?text=Hi! I want to place a bulk order" target="_blank" style="display:flex;align-items:center;gap:8px;padding:11px 16px;border-radius:12px;font-size:13.5px;font-weight:500;background:#fff;text-decoration:none;color:#374151;box-shadow:0 2px 8px rgba(0,0,0,.07);transition:box-shadow .2s" onmouseover="this.style.boxShadow='0 6px 20px rgba(0,0,0,.12)'" onmouseout="this.style.boxShadow='0 2px 8px rgba(0,0,0,.07)'">📦 Bulk Order</a>
+          <a href="/gifting" style="display:flex;align-items:center;gap:8px;padding:11px 16px;border-radius:12px;font-size:13.5px;font-weight:500;background:#fff;text-decoration:none;color:#374151;box-shadow:0 2px 8px rgba(0,0,0,.07);transition:box-shadow .2s" onmouseover="this.style.boxShadow='0 6px 20px rgba(0,0,0,.12)'" onmouseout="this.style.boxShadow='0 2px 8px rgba(0,0,0,.07)'">🎁 Gifting</a>
+          <a href="https://wa.me/919999999999?text=Hi! I want to become a reseller" target="_blank" style="display:flex;align-items:center;gap:8px;padding:11px 16px;border-radius:12px;font-size:13.5px;font-weight:500;background:#fff;text-decoration:none;color:#374151;box-shadow:0 2px 8px rgba(0,0,0,.07);transition:box-shadow .2s" onmouseover="this.style.boxShadow='0 6px 20px rgba(0,0,0,.12)'" onmouseout="this.style.boxShadow='0 2px 8px rgba(0,0,0,.07)'">🤝 Partnership</a>
+          <a href="/products" style="display:flex;align-items:center;gap:8px;padding:11px 16px;border-radius:12px;font-size:13.5px;font-weight:500;background:#fff;text-decoration:none;color:#374151;box-shadow:0 2px 8px rgba(0,0,0,.07);transition:box-shadow .2s" onmouseover="this.style.boxShadow='0 6px 20px rgba(0,0,0,.12)'" onmouseout="this.style.boxShadow='0 2px 8px rgba(0,0,0,.07)'">🛒 Shop Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div style="padding:0 24px 80px;background:#fff">
+  <div style="max-width:760px;margin:0 auto">
+    <div style="text-align:center;margin-bottom:48px">
+      <div style="font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#1d6b45;margin-bottom:12px" class="anim-up">FAQs</div>
+      <h2 class="font-display font-black anim-up d1" style="font-size:clamp(1.8rem,4vw,2.8rem);color:#0d0d0d">Common <em class="italic" style="color:#1d6b45">Questions</em></h2>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="anim-up d1" style="background:#faf7f2;border-radius:16px;overflow:hidden">
+        <button style="width:100%;padding:18px 20px;text-align:left;font-weight:600;font-size:14px;background:none;border:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-family:inherit;color:#0d0d0d" onclick="toggleFaq(this)">Do you offer free delivery? <span style="font-size:22px;font-weight:300;color:#9ca3af;transition:transform .3s">+</span></button>
+        <div class="accord-body" style="padding:0 20px"><div style="padding-bottom:18px;font-size:14px;color:#6b7280;line-height:1.75">Yes! Free shipping on all orders above ₹999 across India. Orders below ₹999 attract a flat ₹49 delivery charge.</div></div>
+      </div>
+      <div class="anim-up d2" style="background:#faf7f2;border-radius:16px;overflow:hidden">
+        <button style="width:100%;padding:18px 20px;text-align:left;font-weight:600;font-size:14px;background:none;border:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-family:inherit;color:#0d0d0d" onclick="toggleFaq(this)">What is the minimum for corporate gifting? <span style="font-size:22px;font-weight:300;color:#9ca3af;transition:transform .3s">+</span></button>
+        <div class="accord-body" style="padding:0 20px"><div style="padding-bottom:18px;font-size:14px;color:#6b7280;line-height:1.75">Our minimum order for corporate gifting is 20 boxes. We offer volume discounts on 50+ and 100+ boxes. Custom branding is available for orders of 50 boxes and above.</div></div>
+      </div>
+      <div class="anim-up d3" style="background:#faf7f2;border-radius:16px;overflow:hidden">
+        <button style="width:100%;padding:18px 20px;text-align:left;font-weight:600;font-size:14px;background:none;border:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-family:inherit;color:#0d0d0d" onclick="toggleFaq(this)">Are your products FSSAI certified? <span style="font-size:22px;font-weight:300;color:#9ca3af;transition:transform .3s">+</span></button>
+        <div class="accord-body" style="padding:0 20px"><div style="padding-bottom:18px;font-size:14px;color:#6b7280;line-height:1.75">Yes, absolutely. All Shuddh Food products are FSSAI licensed and undergo batch-level quality testing. Our certification details are printed on every package.</div></div>
+      </div>
+      <div class="anim-up d4" style="background:#faf7f2;border-radius:16px;overflow:hidden">
+        <button style="width:100%;padding:18px 20px;text-align:left;font-weight:600;font-size:14px;background:none;border:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-family:inherit;color:#0d0d0d" onclick="toggleFaq(this)">How do I track my order? <span style="font-size:22px;font-weight:300;color:#9ca3af;transition:transform .3s">+</span></button>
+        <div class="accord-body" style="padding:0 20px"><div style="padding-bottom:18px;font-size:14px;color:#6b7280;line-height:1.75">Once dispatched, you'll receive a tracking link via WhatsApp/SMS. For any updates, message us on WhatsApp at +91 99999 99999.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer style="background:#0d0d0d;padding:48px 24px 28px">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid md:grid-cols-3 gap-8" style="margin-bottom:36px">
+      <div><div class="font-display font-bold text-xl" style="color:#fff;margin-bottom:10px">Shuddh <span style="color:#1d6b45">Food</span></div><p style="color:rgba(255,255,255,.5);font-size:13px">Premium natural foods sourced with integrity.</p></div>
+      <div><h4 style="color:#fff;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px">Quick Links</h4><div style="display:flex;flex-direction:column;gap:10px;font-size:13px"><a href="/products" style="color:rgba(255,255,255,.5)">Products</a><a href="/gifting" style="color:rgba(255,255,255,.5)">Gifting</a><a href="/about" style="color:rgba(255,255,255,.5)">About</a></div></div>
+      <div><h4 style="color:#fff;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px">Contact</h4><p style="color:rgba(255,255,255,.5);font-size:13px;line-height:1.9">📞 +91 99999 99999<br>📧 hello@shuddhfood.com<br>📍 New Delhi, India</p></div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,.08);padding-top:20px;text-align:center;font-size:12px;color:rgba(255,255,255,.25)">© 2025 Shuddh Food. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="/app.js"></script>
+<script>
+function toggleFaq(btn) {
+  const body = btn.nextElementSibling;
+  const icon = btn.querySelector('span');
+  const isOpen = body.classList.contains('open');
+  document.querySelectorAll('.accord-body.open').forEach(b => {
+    b.classList.remove('open');
+    b.previousElementSibling.querySelector('span').textContent = '+';
+    b.previousElementSibling.querySelector('span').style.transform = '';
+  });
+  if (!isOpen) {
+    body.classList.add('open');
+    icon.textContent = '−';
+    icon.style.transform = 'rotate(180deg)';
+  }
+}
+document.addEventListener('DOMContentLoaded', () => { sharedInit(); });
+</script>
+</body>
+</html>

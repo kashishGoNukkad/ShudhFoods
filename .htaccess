@@ -1,0 +1,16 @@
+# Clean URLs — remove .html extension
+Options -MultiViews
+RewriteEngine On
+RewriteBase /
+
+# If the request is for an existing file or directory, serve it directly
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Rewrite /page to /page/index.html (folder-based clean URLs)
+RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
+RewriteRule ^([^/]+)/?$ /$1/index.html [L]
+
+# Remove .html from URL if accessed with .html
+RewriteCond %{REQUEST_URI} ^/(.+)\.html$
+RewriteRule ^(.+)\.html$ /$1 [R=301,L]

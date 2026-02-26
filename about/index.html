@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us — Shuddh Food</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="/style.css">
+<script>tailwind.config={theme:{extend:{fontFamily:{display:['Playfair Display','serif']}}}}</script>
+</head>
+<body>
+<div id="cursor"></div><div id="cursor-ring"></div>
+<div id="toast"></div>
+<button id="back-top"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg></button>
+<a id="wa-btn" href="https://wa.me/919999999999" target="_blank">💬 WhatsApp</a>
+
+<!-- NAV -->
+<div style="background:#0f1f3d;color:rgba(255,255,255,.85);font-size:11.5px;padding:8px;text-align:center;font-weight:500">🚀 Free Shipping above ₹999 &nbsp;·&nbsp; 🌿 100% Natural &nbsp;·&nbsp; ✅ FSSAI Certified</div>
+<nav id="navbar">
+  <div class="max-w-7xl mx-auto px-6 flex items-center justify-between gap-4" style="height:68px">
+    <a href="/" style="display:flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0">
+      <div class="logo-mark"><svg width="22" height="22" viewBox="0 0 100 100" fill="none"><path d="M50 5 C70 20,90 40,50 95 C10 40,30 20,50 5Z" fill="white" opacity=".9"/></svg></div>
+      <div style="line-height:1"><div class="font-display font-bold text-xl" style="color:#0f1f3d">Shuddh <span style="color:#1d6b45">Food</span></div><div style="font-size:9px;letter-spacing:3px;color:#c9922a;text-transform:uppercase;font-weight:600">★ Pure Promise ★</div></div>
+    </a>
+    <div class="hidden lg:flex items-center gap-7">
+      <a href="/" class="nav-link">Home</a>
+      <div class="nav-drop"><a href="/products" class="nav-link" style="display:flex;align-items:center;gap:3px">Products <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></a>
+        <div class="drop-menu"><a href="/products#dates"><span class="mi">🌙</span>Arabian Dates</a><a href="/products#salts"><span class="mi">🧂</span>Himalayan Salts</a><a href="/products#grains"><span class="mi">🌾</span>Grains</a><a href="/products#snacks"><span class="mi">🍬</span>Snacks</a><hr class="drop-divider"><a href="/products" style="color:#1d6b45;font-weight:600">View All →</a></div>
+      </div>
+      <a href="/about" class="nav-link active">About</a>
+      <a href="/gifting" class="nav-link">Gifting</a>
+      <a href="/recipes" class="nav-link">Recipes</a>
+      <a href="/contact" class="nav-link">Contact</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <a href="/products" class="shop-btn"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Shop Now<span id="cart-badge">0</span></a>
+      <button onclick="toggleMobile()" class="lg:hidden" style="width:36px;height:36px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:none;border:none;cursor:pointer"><span class="ham-line" id="h1"></span><span class="ham-line" id="h2"></span><span class="ham-line" id="h3" style="width:14px"></span></button>
+    </div>
+  </div>
+</nav>
+<div id="mobile-menu" style="position:fixed;inset-y:0;right:0;width:300px;z-index:4000;background:var(--cream);box-shadow:-4px 0 40px rgba(0,0,0,.12)">
+  <div style="padding:80px 32px 32px;display:flex;flex-direction:column;gap:20px">
+    <a href="/" class="font-display font-bold text-2xl no-underline" style="color:#0f1f3d">Home</a>
+    <a href="/products" class="font-display font-bold text-2xl no-underline" style="color:#0f1f3d">Products</a>
+    <a href="/about" class="font-display font-bold text-2xl no-underline" style="color:#1d6b45">About</a>
+    <a href="/gifting" class="font-display font-bold text-2xl no-underline" style="color:#0f1f3d">Gifting</a>
+    <a href="/recipes" class="font-display font-bold text-2xl no-underline" style="color:#0f1f3d">Recipes</a>
+    <a href="/contact" class="font-display font-bold text-2xl no-underline" style="color:#0f1f3d">Contact</a>
+    <a href="https://wa.me/919999999999" target="_blank" style="display:flex;align-items:center;gap:10px;background:#25d366;color:#fff;padding:12px 20px;border-radius:50px;font-weight:600;font-size:14px;text-decoration:none;margin-top:8px">💬 WhatsApp</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="noise" style="position:relative;padding:100px 24px;overflow:hidden;background:linear-gradient(135deg,#0f1f3d,#1d6b45);text-align:center">
+  <div style="position:absolute;inset:0;pointer-events:none"><div class="f-float" style="position:absolute;width:360px;height:360px;border-radius:50%;opacity:.1;background:radial-gradient(circle,#f0c96e,transparent);top:-80px;right:-30px"></div></div>
+  <div style="position:relative;max-width:800px;margin:0 auto">
+    <div style="font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#86efac;margin-bottom:16px">Our Story</div>
+    <h1 class="font-display font-black" style="font-size:clamp(2.5rem,6vw,4.5rem);color:#fff;line-height:1.1;margin-bottom:20px">Born from a <em class="italic grad-text-gold">Promise</em><br>of Purity</h1>
+    <p style="color:rgba(255,255,255,.7);font-size:1.1rem;max-width:600px;margin:0 auto;line-height:1.75">Shuddh Food was founded with a single belief — that every Indian family deserves access to ingredients that are truly pure, honestly sourced, and beautifully presented.</p>
+  </div>
+</div>
+
+<!-- MISSION -->
+<div style="padding:80px 24px;background:#fff">
+  <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+    <div>
+      <div style="font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#1d6b45;margin-bottom:14px" class="anim-up">Our Mission</div>
+      <h2 class="font-display font-black anim-up d1" style="font-size:clamp(1.8rem,4vw,3rem);line-height:1.15;color:#0d0d0d;margin-bottom:24px">We Believe Pure Food<br>is a <em class="italic" style="color:#1d6b45">Right</em></h2>
+      <p class="anim-up d2" style="color:#4b5563;line-height:1.8;margin-bottom:18px;font-size:14.5px">In a world of processed and adulterated products, Shuddh Food stands as a beacon of authenticity. Every ingredient we source, every package we design carries the weight of our promise — no shortcuts, no compromises.</p>
+      <p class="anim-up d3" style="color:#4b5563;line-height:1.8;margin-bottom:32px;font-size:14.5px">From the Himalayan mountains where we source our pink and black salts, to the farms that grow our sugarcane for jaggery, to trusted importers for authentic Arabian dates — every supply chain is built on transparency.</p>
+      <div class="anim-up d4" style="display:flex;gap:32px">
+        <div><div class="font-display font-black grad-text" style="font-size:2.2rem" data-count="17" data-suffix="+">17+</div><div style="font-size:12px;color:#9ca3af;margin-top:4px">Products</div></div>
+        <div style="width:1px;background:#e5e7eb"></div>
+        <div><div class="font-display font-black grad-text" style="font-size:2.2rem" data-count="10000" data-suffix="+">10K+</div><div style="font-size:12px;color:#9ca3af;margin-top:4px">Families</div></div>
+        <div style="width:1px;background:#e5e7eb"></div>
+        <div><div class="font-display font-black grad-text" style="font-size:2.2rem" data-count="4" data-suffix="">4</div><div style="font-size:12px;color:#9ca3af;margin-top:4px">Categories</div></div>
+      </div>
+    </div>
+    <div class="anim-right d2" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div style="border-radius:24px;padding:32px;text-align:center;background:linear-gradient(135deg,#e8f5ee,#d4eddc)"><div style="font-size:2.8rem;margin-bottom:10px">🌿</div><div style="font-weight:600;font-size:13px;color:#1d6b45">100% Natural</div></div>
+      <div style="border-radius:24px;padding:32px;text-align:center;background:linear-gradient(135deg,#fff8e1,#fff3cd)"><div style="font-size:2.8rem;margin-bottom:10px">🏔️</div><div style="font-weight:600;font-size:13px;color:#92400e">Himalayan Sourced</div></div>
+      <div style="border-radius:24px;padding:32px;text-align:center;background:linear-gradient(135deg,#e8eeff,#d4dafc)"><div style="font-size:2.8rem;margin-bottom:10px">✅</div><div style="font-weight:600;font-size:13px;color:#3730a3">FSSAI Certified</div></div>
+      <div style="border-radius:24px;padding:32px;text-align:center;background:linear-gradient(135deg,#fce4ec,#f8bbd0)"><div style="font-size:2.8rem;margin-bottom:10px">🎁</div><div style="font-weight:600;font-size:13px;color:#9d174d">Gift Ready</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- VALUES -->
+<div style="padding:80px 24px;background:var(--cream)">
+  <div class="max-w-7xl mx-auto">
+    <div style="text-align:center;margin-bottom:52px">
+      <div style="font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#1d6b45;margin-bottom:12px" class="anim-up">What We Stand For</div>
+      <h2 class="font-display font-black anim-up d1" style="font-size:clamp(1.8rem,4vw,3rem);color:#0d0d0d">Our Core <em class="italic" style="color:#1d6b45">Values</em></h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="anim-up d1" style="background:#fff;border-radius:24px;padding:32px;box-shadow:0 2px 16px rgba(0,0,0,.06)"><div style="font-size:2.2rem;margin-bottom:16px">🔍</div><h3 class="font-display font-bold" style="font-size:1.1rem;color:#0d0d0d;margin-bottom:10px">Transparency</h3><p style="color:#6b7280;font-size:13.5px;line-height:1.7">We tell you exactly where each ingredient comes from, how it's processed, and what makes it special. No hidden additives, ever.</p></div>
+      <div class="anim-up d2" style="background:#fff;border-radius:24px;padding:32px;box-shadow:0 2px 16px rgba(0,0,0,.06)"><div style="font-size:2.2rem;margin-bottom:16px">🤝</div><h3 class="font-display font-bold" style="font-size:1.1rem;color:#0d0d0d;margin-bottom:10px">Integrity</h3><p style="color:#6b7280;font-size:13.5px;line-height:1.7">From fair pricing to honest labelling, we build every customer relationship on a foundation of complete trust and respect.</p></div>
+      <div class="anim-up d3" style="background:#fff;border-radius:24px;padding:32px;box-shadow:0 2px 16px rgba(0,0,0,.06)"><div style="font-size:2.2rem;margin-bottom:16px">♻️</div><h3 class="font-display font-bold" style="font-size:1.1rem;color:#0d0d0d;margin-bottom:10px">Sustainability</h3><p style="color:#6b7280;font-size:13.5px;line-height:1.7">We work with suppliers who care for the land. Responsible sourcing is a commitment to future generations, not a buzzword.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- TIMELINE -->
+<div style="padding:80px 24px;background:#fff">
+  <div style="max-width:720px;margin:0 auto">
+    <div style="text-align:center;margin-bottom:52px">
+      <div style="font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#1d6b45;margin-bottom:12px" class="anim-up">Our Journey</div>
+      <h2 class="font-display font-black anim-up d1" style="font-size:clamp(1.8rem,4vw,3rem);color:#0d0d0d">How We <em class="italic" style="color:#1d6b45">Grew</em></h2>
+    </div>
+    <div style="position:relative;padding-left:36px;border-left:2px solid rgba(29,107,69,.2)">
+      <div class="tl-item anim-up" style="margin-bottom:40px"><div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:#c9922a;margin-bottom:8px">2021 · Foundation</div><h3 class="font-display font-bold" style="font-size:1.1rem;color:#0d0d0d;margin-bottom:8px">The Idea Takes Root</h3><p style="color:#6b7280;font-size:13.5px;line-height:1.7">Started with a simple frustration — why are truly pure, natural foods so hard to find? Shuddh Food was born to answer that question.</p></div>
+      <div class="tl-item anim-up d1" style="margin-bottom:40px"><div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:#c9922a;margin-bottom:8px">2022 · Launch</div><h3 class="font-display font-bold" style="font-size:1.1rem;color:#0d0d0d;margin-bottom:8px">First Products Hit the Market</h3><p style="color:#6b7280;font-size:13.5px;line-height:1.7">Launched Himalayan salt range and Riwaayat Arabian Dates, receiving immediate recognition for quality and packaging excellence.</p></div>
+      <div class="tl-item anim-up d2" style="margin-bottom:40px"><div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:#c9922a;margin-bottom:8px">2023 · Expansion</div><h3 class="font-display font-bold" style="font-size:1.1rem;color:#0d0d0d;margin-bottom:8px">Growing the Range</h3><p style="color:#6b7280;font-size:13.5px;line-height:1.7">Added grains, snacks, jaggery and chikki. Crossed 5,000 happy customers and secured FSSAI certification across all products.</p></div>
+      <div class="tl-item anim-up d3"><div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:#c9922a;margin-bottom:8px">2024–25 · Today</div><h3 class="font-display font-bold" style="font-size:1.1rem;color:#0d0d0d;margin-bottom:8px">17 Products, 10K+ Families</h3><p style="color:#6b7280;font-size:13.5px;line-height:1.7">Now serving over 10,000 families across India with 17 premium natural food products and a growing corporate gifting business.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="noise" style="position:relative;padding:72px 24px;text-align:center;overflow:hidden;background:linear-gradient(135deg,#1d6b45,#0f1f3d)">
+  <h2 class="font-display font-black anim-up" style="font-size:2.2rem;color:#fff;margin-bottom:14px">Join the <em class="italic grad-text-gold">Shuddh</em> Movement</h2>
+  <p class="anim-up d1" style="color:rgba(255,255,255,.7);margin-bottom:28px">Be part of a growing community that refuses to compromise on what goes into their food.</p>
+  <div class="anim-up d2" style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center">
+    <a href="/products" style="padding:13px 32px;border-radius:50px;font-weight:700;font-size:15px;text-decoration:none;background:linear-gradient(135deg,#c9922a,#f0c96e);color:#0f1f3d;transition:transform .25s" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">Shop Our Range</a>
+    <a href="/contact" style="padding:13px 32px;border-radius:50px;font-weight:700;font-size:15px;text-decoration:none;border:2px solid rgba(255,255,255,.4);color:#fff;transition:background .25s" onmouseover="this.style.background='rgba(255,255,255,.1)'" onmouseout="this.style.background='transparent'">Get in Touch</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer style="background:#0d0d0d;padding:48px 24px 28px">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid md:grid-cols-3 gap-8" style="margin-bottom:36px">
+      <div><div class="font-display font-bold text-xl" style="color:#fff;margin-bottom:10px">Shuddh <span style="color:#1d6b45">Food</span></div><p style="color:rgba(255,255,255,.5);font-size:13px">Premium natural foods sourced with integrity.</p></div>
+      <div><h4 style="color:#fff;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px">Quick Links</h4><div style="display:flex;flex-direction:column;gap:10px;font-size:13px"><a href="/products" style="color:rgba(255,255,255,.5)">Products</a><a href="/gifting" style="color:rgba(255,255,255,.5)">Gifting</a><a href="/contact" style="color:rgba(255,255,255,.5)">Contact</a></div></div>
+      <div><h4 style="color:#fff;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px">Contact</h4><p style="color:rgba(255,255,255,.5);font-size:13px;line-height:1.9">📞 +91 99999 99999<br>📧 hello@shuddhfood.com</p></div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,.08);padding-top:20px;text-align:center;font-size:12px;color:rgba(255,255,255,.25)">© 2025 Shuddh Food. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="/app.js"></script>
+<script>document.addEventListener('DOMContentLoaded',()=>{sharedInit();setTimeout(initCounters,400);})</script>
+</body>
+</html>

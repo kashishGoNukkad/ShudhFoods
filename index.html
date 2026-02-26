@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shuddh Food — Premium Quality, Pure Promise</title>
+<link rel="canonical" href="/">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Outfit:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="/style.css">
+<script>tailwind.config={theme:{extend:{fontFamily:{display:['Playfair Display','serif'],body:['Outfit','sans-serif'],accent:['Cormorant Garamond','serif']}}}}</script>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div><div id="cursor-ring"></div>
+<!-- TOAST -->
+<div id="toast"></div>
+<!-- BACK TO TOP -->
+<button id="back-top" aria-label="Back to top">
+  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+<!-- WHATSAPP -->
+<a id="wa-btn" href="https://wa.me/919999999999?text=Hi! I'm interested in Shuddh Food products" target="_blank">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  WhatsApp
+</a>
+
+<!-- PRODUCT MODAL -->
+<div id="product-modal" style="position:fixed;inset:0;z-index:9000;display:none;opacity:0;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.6);backdrop-filter:blur(8px);transition:opacity .25s" onclick="if(event.target===this)closeModal()">
+  <div id="modal-content" style="background:#fff;border-radius:24px;max-width:440px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 30px 80px rgba(0,0,0,.2)"></div>
+</div>
+
+<!-- SEARCH OVERLAY -->
+<div id="search-overlay" style="position:fixed;inset:0;z-index:8000;display:none;opacity:0;align-items:center;justify-content:center;background:rgba(15,31,61,.96);transition:opacity .25s">
+  <button onclick="toggleSearch()" style="position:absolute;top:24px;right:32px;background:none;border:none;color:rgba(255,255,255,.5);font-size:36px;cursor:pointer;line-height:1">×</button>
+  <div style="width:100%;max-width:600px;padding:0 24px">
+    <input id="search-input" type="text" placeholder="Search products..." oninput="doSearch(this.value)"
+      style="width:100%;background:transparent;border:none;border-bottom:2px solid rgba(255,255,255,.5);color:#fff;font-size:2rem;font-family:'Playfair Display',serif;padding-bottom:12px;outline:none;caret-color:#f0c96e">
+    <div id="search-results" class="mt-6 grid grid-cols-2 gap-3"></div>
+  </div>
+</div>
+
+<!-- ANNOUNCE BAR -->
+<div style="background:#0f1f3d;color:rgba(255,255,255,.85);font-size:11.5px;letter-spacing:.5px;padding:8px 16px;text-align:center;font-weight:500">
+  🚀 Free Shipping above ₹999 &nbsp;·&nbsp; 🌿 100% Natural &nbsp;·&nbsp; ✅ FSSAI Certified &nbsp;·&nbsp; 💬 WhatsApp Support
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="max-w-7xl mx-auto px-6 flex items-center justify-between gap-4" style="height:68px">
+    <!-- Logo -->
+    <a href="/" style="display:flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0">
+      <div class="logo-mark">
+        <svg width="22" height="22" viewBox="0 0 100 100" fill="none"><path d="M50 5 C70 20,90 40,50 95 C10 40,30 20,50 5Z" fill="white" opacity=".9"/><path d="M50 5 C30 25,10 50,50 95 C90 50,70 25,50 5Z" fill="white" opacity=".25"/></svg>
+      </div>
+      <div style="line-height:1">
+        <div class="font-display font-bold text-xl" style="color:#0f1f3d">Shuddh <span style="color:#1d6b45">Food</span></div>
+        <div style="font-size:9px;letter-spacing:3px;color:#c9922a;text-transform:uppercase;font-weight:600;margin-top:1px">★ Pure Promise ★</div>
+      </div>
+    </a>
+
+    <!-- Desktop Links -->
+    <div class="hidden lg:flex items-center gap-7">
+      <a href="/" class="nav-link active">Home</a>
+      <div class="nav-drop">
+        <a href="/products" class="nav-link" style="display:flex;align-items:center;gap:3px">
+          Products <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+        </a>
+        <div class="drop-menu">
+          <a href="/products#dates"><span class="mi">🌙</span>Arabian Dates</a>
+          <a href="/products#salts"><span class="mi">🧂</span>Himalayan Salts</a>
+          <a href="/products#grains"><span class="mi">🌾</span>Grains & Pulses</a>
+          <a href="/products#snacks"><span class="mi">🍬</span>Healthy Snacks</a>
+          <hr class="drop-divider">
+          <a href="/products" style="color:#1d6b45;font-weight:600">View All Products →</a>
+        </div>
+      </div>
+      <a href="/about" class="nav-link">About</a>
+      <a href="/gifting" class="nav-link">Gifting</a>
+      <a href="/recipes" class="nav-link">Recipes</a>
+      <a href="/contact" class="nav-link">Contact</a>
+    </div>
+
+    <!-- Actions -->
+    <div style="display:flex;align-items:center;gap:8px">
+      <button class="srch-btn hidden md:flex" onclick="toggleSearch()">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <a href="/products" class="shop-btn">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        Shop Now
+        <span id="cart-badge">0</span>
+      </a>
+      <button onclick="toggleMobile()" class="lg:hidden" style="width:36px;height:36px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:none;border:none;cursor:pointer">
+        <span class="ham-line" id="h1"></span>
+        <span class="ham-line" id="h2"></span>
+        <span class="ham-line" id="h3" style="width:14px"></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mobile-menu" style="position:fixed;inset-y:0;right:0;width:300px;z-index:4000;background:var(--cream);box-shadow:-4px 0 40px rgba(0,0,0,.12)">
+  <div style="padding:80px 32px 32px;display:flex;flex-direction:column;gap:20px">
+    <a href="/" class="font-display font-bold text-2xl no-underline" style="color:#1d6b45">Home</a>
+    <a href="/products" class="font-display font-bold text-2xl no-underline" style="color:#0f1f3d">Products</a>
+    <a href="/about" class="font-display font-bold text-2xl no-underline" style="color:#0f1f3d">About</a>
+    <a href="/gifting" class="font-display font-bold text-2xl no-underline" style="color:#0f1f3d">Gifting</a>
+    <a href="/recipes" class="font-display font-bold text-2xl no-underline" style="color:#0f1f3d">Recipes</a>
+    <a href="/contact" class="font-display font-bold text-2xl no-underline" style="color:#0f1f3d">Contact</a>
+    <a href="https://wa.me/919999999999" target="_blank" style="display:flex;align-items:center;gap:10px;background:#25d366;color:#fff;padding:12px 20px;border-radius:50px;font-weight:600;font-size:14px;text-decoration:none;margin-top:8px">💬 WhatsApp Order</a>
+  </div>
+</div>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="noise" style="position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;background:linear-gradient(135deg,#faf7f2 0%,#f0f9f4 45%,#faf7f2 100%)">
+  <!-- BG shapes -->
+  <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none">
+    <div class="f-float" style="position:absolute;width:580px;height:580px;border-radius:50%;background:radial-gradient(circle,rgba(29,107,69,.07),transparent 70%);top:-120px;right:-80px"></div>
+    <div class="f-float-s" style="position:absolute;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(201,146,42,.08),transparent 70%);bottom:-60px;left:-60px"></div>
+    <svg class="leaf" style="top:14%;left:7%;width:80px;transform:rotate(30deg)" viewBox="0 0 100 100"><path d="M50 5 C70 20,90 40,50 95 C10 40,30 20,50 5Z" fill="#1d6b45"/></svg>
+    <svg class="leaf" style="top:62%;right:5%;width:55px;transform:rotate(-22deg)" viewBox="0 0 100 100"><path d="M50 5 C70 20,90 40,50 95 C10 40,30 20,50 5Z" fill="#1d6b45"/></svg>
+    <svg class="leaf" style="bottom:18%;left:42%;width:38px;transform:rotate(60deg)" viewBox="0 0 100 100"><path d="M50 5 C70 20,90 40,50 95 C10 40,30 20,50 5Z" fill="#c9922a"/></svg>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-6 py-16 w-full" style="position:relative">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <!-- Left -->
+      <div>
+        <div class="anim-up" style="display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:50px;margin-bottom:28px;background:rgba(29,107,69,.1);border:1px solid rgba(29,107,69,.2)">
+          <span class="f-pulse" style="width:8px;height:8px;border-radius:50%;background:#1d6b45;display:inline-block"></span>
+          <span style="font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#1d6b45">100% Natural · FSSAI Certified</span>
+        </div>
+        <h1 class="font-display font-black anim-up d1" style="font-size:clamp(42px,5.5vw,76px);line-height:1.06;color:#0d0d0d;margin-bottom:24px">
+          Pure From<br><em class="italic grad-text">Nature,</em><br><span style="font-size:.85em">Crafted with Care</span>
+        </h1>
+        <p class="anim-up d2" style="font-size:1.1rem;line-height:1.75;color:#5a5a5a;font-weight:300;max-width:480px;margin-bottom:36px">
+          From Himalayan peaks to Arabian deserts — Shuddh Food brings you the finest natural ingredients, sourced with integrity and packaged beautifully.
+        </p>
+        <div class="anim-up d3" style="display:flex;flex-wrap:wrap;gap:14px;margin-bottom:48px">
+          <a href="/products" class="shop-btn btn-glow" style="font-size:15px;padding:13px 28px">
+            Explore Products
+            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="/gifting" style="display:flex;align-items:center;gap:8px;padding:13px 28px;border-radius:50px;font-weight:600;font-size:15px;border:2px solid #0f1f3d;color:#0f1f3d;text-decoration:none;transition:background .25s" onmouseover="this.style.background='#f5f5f5'" onmouseout="this.style.background='transparent'">
+            🎁 Corporate Gifting
+          </a>
+        </div>
+        <!-- Stats -->
+        <div class="anim-up d4" style="display:flex;gap:36px">
+          <div>
+            <div class="font-display font-black grad-text" style="font-size:2.4rem" data-count="17" data-suffix="+">17+</div>
+            <div style="font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:#9ca3af;margin-top:4px">Products</div>
+          </div>
+          <div style="width:1px;background:#e5e7eb"></div>
+          <div>
+            <div class="font-display font-black grad-text" style="font-size:2.4rem" data-count="10000" data-suffix="+">10K+</div>
+            <div style="font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:#9ca3af;margin-top:4px">Families</div>
+          </div>
+          <div style="width:1px;background:#e5e7eb"></div>
+          <div>
+            <div class="font-display font-black grad-text" style="font-size:2.4rem" data-count="4" data-suffix="">4</div>
+            <div style="font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:#9ca3af;margin-top:4px">Categories</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right – Featured Products -->
+      <div class="anim-right d2" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <!-- Card 1 -->
+        <div class="prod-card" onclick="location.href='/products'" style="background:#fff;border-radius:24px;overflow:hidden;cursor:pointer;box-shadow:0 2px 16px rgba(0,0,0,.07)">
+          <div style="height:176px;display:flex;align-items:center;justify-content:center;position:relative;background:linear-gradient(135deg,#1a237e,#283593)">
+            <span class="prod-img" style="font-size:4.5rem">🌙</span>
+            <span style="position:absolute;top:10px;left:10px;background:#3949ab;color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:50px">✦ Luxury</span>
+          </div>
+          <div style="padding:16px">
+            <div style="font-size:10px;color:#9ca3af;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px">Premium Dates</div>
+            <div class="font-display font-bold" style="font-size:1rem;color:#0d0d0d;margin-bottom:10px">Riwaayat Dates</div>
+            <button onclick="event.stopPropagation();addCart('Riwaayat Arabian Dates')" style="width:100%;padding:9px;border-radius:12px;background:#1d6b45;color:#fff;font-size:13px;font-weight:600;border:none;cursor:pointer;transition:opacity .2s" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">Add to Cart</button>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="prod-card" onclick="location.href='/products'" style="background:#fff;border-radius:24px;overflow:hidden;cursor:pointer;box-shadow:0 2px 16px rgba(0,0,0,.07)">
+          <div style="height:176px;display:flex;align-items:center;justify-content:center;position:relative;background:linear-gradient(135deg,#e0f7f4,#80cbc4)">
+            <span class="prod-img" style="font-size:4.5rem">🌊</span>
+            <span style="position:absolute;top:10px;left:10px;background:#00796b;color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:50px">Zero Fat</span>
+          </div>
+          <div style="padding:16px">
+            <div style="font-size:10px;color:#9ca3af;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px">Healthy Snack</div>
+            <div class="font-display font-bold" style="font-size:1rem;color:#0d0d0d;margin-bottom:10px">Roasted Makhana</div>
+            <button onclick="event.stopPropagation();addCart('Roasted Makhana')" style="width:100%;padding:9px;border-radius:12px;background:#1d6b45;color:#fff;font-size:13px;font-weight:600;border:none;cursor:pointer;transition:opacity .2s" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">Add to Cart</button>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="prod-card" onclick="location.href='/products'" style="background:#fff;border-radius:24px;overflow:hidden;cursor:pointer;box-shadow:0 2px 16px rgba(0,0,0,.07)">
+          <div style="height:176px;display:flex;align-items:center;justify-content:center;position:relative;background:linear-gradient(135deg,#fce4ec,#f48fb1)">
+            <span class="prod-img" style="font-size:4.5rem">🧂</span>
+            <span style="position:absolute;top:10px;left:10px;background:#c2185b;color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:50px">80+ Minerals</span>
+          </div>
+          <div style="padding:16px">
+            <div style="font-size:10px;color:#9ca3af;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px">Himalayan Salt</div>
+            <div class="font-display font-bold" style="font-size:1rem;color:#0d0d0d;margin-bottom:10px">Pink Rock Salt</div>
+            <button onclick="event.stopPropagation();addCart('Himalayan Pink Salt')" style="width:100%;padding:9px;border-radius:12px;background:#1d6b45;color:#fff;font-size:13px;font-weight:600;border:none;cursor:pointer;transition:opacity .2s" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">Add to Cart</button>
+          </div>
+        </div>
+        <!-- Card 4 -->
+        <div class="prod-card" onclick="location.href='/products'" style="background:#fff;border-radius:24px;overflow:hidden;cursor:pointer;box-shadow:0 2px 16px rgba(0,0,0,.07)">
+          <div style="height:176px;display:flex;align-items:center;justify-content:center;position:relative;background:linear-gradient(135deg,#fff8e1,#ffe082)">
+            <span class="prod-img" style="font-size:4.5rem">💪</span>
+            <span style="position:absolute;top:10px;left:10px;background:#e53935;color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:50px">52% Protein</span>
+          </div>
+          <div style="padding:16px">
+            <div style="font-size:10px;color:#9ca3af;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px">Protein Source</div>
+            <div class="font-display font-bold" style="font-size:1rem;color:#0d0d0d;margin-bottom:10px">Soya Chunks</div>
+            <button onclick="event.stopPropagation();addCart('Soya Chunks')" style="width:100%;padding:9px;border-radius:12px;background:#1d6b45;color:#fff;font-size:13px;font-weight:600;border:none;cursor:pointer;transition:opacity .2s" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div style="overflow:hidden;padding:14px 0;background:#fff;border-top:1px solid #f0f0f0;border-bottom:1px solid #f0f0f0">
+  <div class="marquee-track" style="gap:0">
+    <span style="display:inline-flex;gap:48px;padding-right:48px;font-size:13px;font-weight:500;color:#6b7280;white-space:nowrap">
+      <span>🌿 100% Natural</span><span style="color:#c9922a">✦</span><span>🏔️ Himalayan Sourced</span><span style="color:#c9922a">✦</span><span>✅ FSSAI Certified</span><span style="color:#c9922a">✦</span><span>🚚 Pan India Delivery</span><span style="color:#c9922a">✦</span><span>🎁 Corporate Gifting</span><span style="color:#c9922a">✦</span><span>💬 WhatsApp Support</span><span style="color:#c9922a">✦</span>
+      <span>🌿 100% Natural</span><span style="color:#c9922a">✦</span><span>🏔️ Himalayan Sourced</span><span style="color:#c9922a">✦</span><span>✅ FSSAI Certified</span><span style="color:#c9922a">✦</span><span>🚚 Pan India Delivery</span><span style="color:#c9922a">✦</span><span>🎁 Corporate Gifting</span><span style="color:#c9922a">✦</span><span>💬 WhatsApp Support</span><span style="color:#c9922a">✦</span>
+    </span>
+  </div>
+</div>
+
+<!-- WHY SHUDDH -->
+<section class="noise" style="position:relative;padding:88px 24px;overflow:hidden;background:linear-gradient(135deg,#0f1f3d,#1d6b45)">
+  <div style="position:absolute;inset:0;pointer-events:none">
+    <div class="f-float" style="position:absolute;width:380px;height:380px;border-radius:50%;opacity:.1;background:radial-gradient(circle,#f0c96e,transparent);top:-60px;right:-40px"></div>
+  </div>
+  <div class="max-w-7xl mx-auto" style="position:relative">
+    <div style="text-align:center;margin-bottom:60px">
+      <div class="anim-up" style="font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#86efac;margin-bottom:14px">Why Choose Us</div>
+      <h2 class="font-display font-black anim-up d1" style="font-size:clamp(2rem,4vw,3.2rem);color:#fff;line-height:1.15">The Shuddh <em class="italic grad-text-gold">Difference</em></h2>
+      <p class="anim-up d2" style="color:rgba(255,255,255,.6);margin-top:14px;max-width:420px;margin-left:auto;margin-right:auto">Every decision guided by one principle — purity without compromise.</p>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="glass anim-up d1" style="border-radius:24px;padding:32px;transition:background .4s" onmouseover="this.style.background='rgba(255,255,255,.2)'" onmouseout="this.style.background=''">
+        <div style="font-size:2rem;margin-bottom:20px">🌿</div>
+        <h3 class="font-display font-bold" style="font-size:1.15rem;color:#fff;margin-bottom:10px">Direct Sourcing</h3>
+        <p style="color:rgba(255,255,255,.6);font-size:13.5px;line-height:1.7">Himalayan mines for salts, farms for jaggery, trusted importers for Arabian dates. No middlemen, no compromise.</p>
+      </div>
+      <div class="glass anim-up d2" style="border-radius:24px;padding:32px;transition:background .4s" onmouseover="this.style.background='rgba(255,255,255,.2)'" onmouseout="this.style.background=''">
+        <div style="font-size:2rem;margin-bottom:20px">🏆</div>
+        <h3 class="font-display font-bold" style="font-size:1.15rem;color:#fff;margin-bottom:10px">Premium Design</h3>
+        <p style="color:rgba(255,255,255,.6);font-size:13.5px;line-height:1.7">Packaging that commands shelf attention — from navy-gold luxury dates to vibrant chikki wrappers.</p>
+      </div>
+      <div class="glass anim-up d3" style="border-radius:24px;padding:32px;transition:background .4s" onmouseover="this.style.background='rgba(255,255,255,.2)'" onmouseout="this.style.background=''">
+        <div style="font-size:2rem;margin-bottom:20px">🔬</div>
+        <h3 class="font-display font-bold" style="font-size:1.15rem;color:#fff;margin-bottom:10px">Quality Tested</h3>
+        <p style="color:rgba(255,255,255,.6);font-size:13.5px;line-height:1.7">FSSAI certified with batch-level testing. Purity is a standard we live by, every single day.</p>
+      </div>
+      <div class="glass anim-up d4" style="border-radius:24px;padding:32px;transition:background .4s" onmouseover="this.style.background='rgba(255,255,255,.2)'" onmouseout="this.style.background=''">
+        <div style="font-size:2rem;margin-bottom:20px">🚚</div>
+        <h3 class="font-display font-bold" style="font-size:1.15rem;color:#fff;margin-bottom:10px">Pan India Delivery</h3>
+        <p style="color:rgba(255,255,255,.6);font-size:13.5px;line-height:1.7">From Delhi to Kochi, secure packaging ensures your order arrives in perfect condition at every pin code.</p>
+      </div>
+      <div class="glass anim-up d5" style="border-radius:24px;padding:32px;transition:background .4s" onmouseover="this.style.background='rgba(255,255,255,.2)'" onmouseout="this.style.background=''">
+        <div style="font-size:2rem;margin-bottom:20px">💬</div>
+        <h3 class="font-display font-bold" style="font-size:1.15rem;color:#fff;margin-bottom:10px">WhatsApp Support</h3>
+        <p style="color:rgba(255,255,255,.6);font-size:13.5px;line-height:1.7">Real humans, real answers. We are just a WhatsApp message away — no bots, no long waits.</p>
+      </div>
+      <div class="glass anim-up d6" style="border-radius:24px;padding:32px;transition:background .4s" onmouseover="this.style.background='rgba(255,255,255,.2)'" onmouseout="this.style.background=''">
+        <div style="font-size:2rem;margin-bottom:20px">🎁</div>
+        <h3 class="font-display font-bold" style="font-size:1.15rem;color:#fff;margin-bottom:10px">Corporate Gifting</h3>
+        <p style="color:rgba(255,255,255,.6);font-size:13.5px;line-height:1.7">Bulk orders, custom packaging, branded hampers for Diwali, Eid, and corporate events across India.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section style="padding:88px 24px;background:var(--cream)">
+  <div class="max-w-7xl mx-auto">
+    <div style="text-align:center;margin-bottom:56px">
+      <div class="anim-up" style="font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#1d6b45;margin-bottom:12px">Customer Love</div>
+      <h2 class="font-display font-black anim-up d1" style="font-size:clamp(2rem,4vw,3rem);color:#0d0d0d;line-height:1.2">What India is <em class="italic" style="color:#1d6b45">Saying</em></h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="anim-up d1" style="background:#fff;border-radius:24px;padding:32px;box-shadow:0 2px 20px rgba(0,0,0,.06)">
+        <div style="color:#f59e0b;font-size:1.1rem;margin-bottom:16px">★★★★★</div>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;line-height:1.75;color:#4b5563;margin-bottom:24px">"The Riwaayat Arabian dates are absolutely incredible — soft, fresh, and the packaging makes them a perfect gift. Ordered for Eid and everyone loved them."</p>
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="width:40px;height:40px;border-radius:50%;background:#1d6b45;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700">A</div>
+          <div><div style="font-weight:600;font-size:14px">Ayesha Khan</div><div style="font-size:12px;color:#9ca3af">Mumbai, Maharashtra</div></div>
+        </div>
+      </div>
+      <div class="anim-up d2" style="background:#fff;border-radius:24px;padding:32px;box-shadow:0 2px 20px rgba(0,0,0,.06)">
+        <div style="color:#f59e0b;font-size:1.1rem;margin-bottom:16px">★★★★★</div>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;line-height:1.75;color:#4b5563;margin-bottom:24px">"Switched to Shuddh's Himalayan Pink Salt 3 months ago. The quality is noticeably better. The Makhana is also my favourite guilt-free snack now!"</p>
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="width:40px;height:40px;border-radius:50%;background:#0f1f3d;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700">P</div>
+          <div><div style="font-weight:600;font-size:14px">Priya Sharma</div><div style="font-size:12px;color:#9ca3af">Delhi, NCR</div></div>
+        </div>
+      </div>
+      <div class="anim-up d3" style="background:#fff;border-radius:24px;padding:32px;box-shadow:0 2px 20px rgba(0,0,0,.06)">
+        <div style="color:#f59e0b;font-size:1.1rem;margin-bottom:16px">★★★★★</div>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;line-height:1.75;color:#4b5563;margin-bottom:24px">"Ordered Soya Chunks in bulk for our gym nutrition program. 52% protein is real — members love it. Great packaging too. Will keep reordering."</p>
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="width:40px;height:40px;border-radius:50%;background:#e53935;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700">R</div>
+          <div><div style="font-weight:600;font-size:14px">Rahul Verma</div><div style="font-size:12px;color:#9ca3af">Bengaluru, Karnataka</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GIFTING BANNER -->
+<section style="padding:72px 24px;background:#fff">
+  <div class="max-w-7xl mx-auto">
+    <div class="anim-up" style="border-radius:36px;overflow:hidden;position:relative;background:linear-gradient(135deg,#0f1f3d,#1e3a6b)">
+      <div style="position:absolute;inset:0;pointer-events:none">
+        <div class="f-float" style="position:absolute;width:260px;height:260px;border-radius:50%;opacity:.18;background:radial-gradient(circle,#f0c96e,transparent);top:-50px;right:18%"></div>
+      </div>
+      <div style="position:relative;padding:56px 48px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:40px">
+        <div>
+          <div style="font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#f0c96e;margin-bottom:14px">Corporate & Festive</div>
+          <h2 class="font-display font-black" style="font-size:clamp(1.8rem,3.5vw,3rem);color:#fff;line-height:1.2;margin-bottom:14px">Gift Pure <em class="italic grad-text-gold">Happiness</em><br>This Season</h2>
+          <p style="color:rgba(255,255,255,.6);max-width:440px;font-size:14px;line-height:1.7">Riwaayat Arabian Dates in luxury box packaging. Perfect for Diwali, Eid, weddings & corporate events. Min. 20 boxes.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px">
+            <span style="padding:7px 16px;border-radius:50px;font-size:13px;font-weight:500;border:1px solid #f59e0b;color:#fcd34d">🪔 Diwali</span>
+            <span style="padding:7px 16px;border-radius:50px;font-size:13px;font-weight:500;border:1px solid #f59e0b;color:#fcd34d">🌙 Eid</span>
+            <span style="padding:7px 16px;border-radius:50px;font-size:13px;font-weight:500;border:1px solid #f59e0b;color:#fcd34d">💼 Corporate</span>
+          </div>
+        </div>
+        <div style="text-align:center;flex-shrink:0">
+          <div class="f-float" style="font-size:100px;line-height:1;margin-bottom:20px">🎁</div>
+          <a href="/gifting" style="display:inline-block;padding:14px 32px;border-radius:50px;font-weight:700;font-size:15px;text-decoration:none;background:linear-gradient(135deg,#c9922a,#f0c96e);color:#0f1f3d;transition:transform .25s,box-shadow .25s" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">Enquire Now →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="noise" style="position:relative;padding:72px 24px;overflow:hidden;background:#1d6b45">
+  <div style="position:absolute;inset:0;pointer-events:none">
+    <div class="f-float" style="position:absolute;width:260px;height:260px;border-radius:50%;opacity:.1;background:radial-gradient(circle,white,transparent);top:-60px;left:8%"></div>
+  </div>
+  <div style="max-width:560px;margin:0 auto;text-align:center;position:relative">
+    <h2 class="font-display font-black anim-up" style="font-size:2.3rem;color:#fff;margin-bottom:12px">Get <em class="italic grad-text-gold">Free Recipes</em> & Offers</h2>
+    <p class="anim-up d1" style="color:rgba(255,255,255,.75);margin-bottom:28px;font-size:14px">Join 10,000+ health-conscious families. Get a free recipe e-book on subscribing.</p>
+    <form class="anim-up d2" onsubmit="subscribeNewsletter(event)" style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <input type="email" placeholder="Enter your email..." required style="flex:1;min-width:200px;padding:14px 20px;border-radius:50px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:14px;outline:none" onfocus="this.style.borderColor='rgba(255,255,255,.7)'" onblur="this.style.borderColor='rgba(255,255,255,.3)'">
+        <button type="submit" style="padding:14px 28px;border-radius:50px;font-weight:700;font-size:14px;background:linear-gradient(135deg,#c9922a,#f0c96e);color:#0f1f3d;border:none;cursor:pointer;transition:transform .2s" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">Get Free Book 🎁</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:#0d0d0d;padding:72px 24px 32px">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10" style="margin-bottom:56px">
+      <div class="lg:col-span-1">
+        <a href="/" style="display:flex;align-items:center;gap:12px;text-decoration:none;margin-bottom:20px">
+          <div class="logo-mark"></div>
+          <div style="line-height:1">
+            <div class="font-display font-bold text-xl" style="color:#fff">Shuddh <span style="color:#1d6b45">Food</span></div>
+            <div style="font-size:9px;letter-spacing:3px;color:#c9922a;text-transform:uppercase">★ Pure Promise ★</div>
+          </div>
+        </a>
+        <p style="color:rgba(255,255,255,.5);font-size:13px;line-height:1.7;margin-bottom:20px">Premium natural foods sourced with integrity. Bringing purity to Indian families, one product at a time.</p>
+        <a href="https://wa.me/919999999999" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#fff;padding:10px 18px;border-radius:50px;font-size:13px;font-weight:600;text-decoration:none">💬 WhatsApp Us</a>
+      </div>
+      <div>
+        <h4 style="color:#fff;font-weight:600;font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px">Products</h4>
+        <div style="display:flex;flex-direction:column;gap:12px;font-size:13px">
+          <a href="/products#dates" style="color:rgba(255,255,255,.55)">Arabian Dates</a>
+          <a href="/products#salts" style="color:rgba(255,255,255,.55)">Himalayan Salts</a>
+          <a href="/products#grains" style="color:rgba(255,255,255,.55)">Grains & Pulses</a>
+          <a href="/products#snacks" style="color:rgba(255,255,255,.55)">Healthy Snacks</a>
+        </div>
+      </div>
+      <div>
+        <h4 style="color:#fff;font-weight:600;font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px">Company</h4>
+        <div style="display:flex;flex-direction:column;gap:12px;font-size:13px">
+          <a href="/about" style="color:rgba(255,255,255,.55)">About Us</a>
+          <a href="/gifting" style="color:rgba(255,255,255,.55)">Corporate Gifting</a>
+          <a href="/recipes" style="color:rgba(255,255,255,.55)">Recipes & Blog</a>
+          <a href="/contact" style="color:rgba(255,255,255,.55)">Contact Us</a>
+        </div>
+      </div>
+      <div>
+        <h4 style="color:#fff;font-weight:600;font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px">Contact</h4>
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:rgba(255,255,255,.55)">
+          <span>📧 hello@shuddhfood.com</span>
+          <span>📞 +91 99999 99999</span>
+          <span>📍 New Delhi, India</span>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,.08);padding-top:28px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-size:12px;color:rgba(255,255,255,.25)">
+      <span>© 2025 Shuddh Food. All rights reserved. FSSAI License: XXXXXXXXXXXXXX</span>
+      <div style="display:flex;gap:20px"><a href="#" style="color:rgba(255,255,255,.25)">Privacy Policy</a><a href="#" style="color:rgba(255,255,255,.25)">Terms</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  sharedInit();
+  setTimeout(initCounters, 500);
+});
+</script>
+</body>
+</html>

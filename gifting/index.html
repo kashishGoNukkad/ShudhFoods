@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Corporate Gifting — Shuddh Food</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="/style.css">
+<script>tailwind.config={theme:{extend:{fontFamily:{display:['Playfair Display','serif']}}}}</script>
+</head>
+<body>
+<div id="cursor"></div><div id="cursor-ring"></div>
+<div id="toast"></div>
+<button id="back-top"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg></button>
+<a id="wa-btn" href="https://wa.me/919999999999?text=Hi! I'm interested in corporate gifting" target="_blank">💬 WhatsApp</a>
+
+<div style="background:#0f1f3d;color:rgba(255,255,255,.85);font-size:11.5px;padding:8px;text-align:center;font-weight:500">🎁 Min 20 boxes · Custom branding · Pan India delivery</div>
+<nav id="navbar">
+  <div class="max-w-7xl mx-auto px-6 flex items-center justify-between gap-4" style="height:68px">
+    <a href="/" style="display:flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0">
+      <div class="logo-mark"><svg width="22" height="22" viewBox="0 0 100 100" fill="none"><path d="M50 5 C70 20,90 40,50 95 C10 40,30 20,50 5Z" fill="white" opacity=".9"/></svg></div>
+      <div style="line-height:1"><div class="font-display font-bold text-xl" style="color:#0f1f3d">Shuddh <span style="color:#1d6b45">Food</span></div><div style="font-size:9px;letter-spacing:3px;color:#c9922a;text-transform:uppercase;font-weight:600">★ Pure Promise ★</div></div>
+    </a>
+    <div class="hidden lg:flex items-center gap-7">
+      <a href="/" class="nav-link">Home</a>
+      <div class="nav-drop"><a href="/products" class="nav-link" style="display:flex;align-items:center;gap:3px">Products <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></a>
+        <div class="drop-menu"><a href="/products#dates"><span class="mi">🌙</span>Arabian Dates</a><a href="/products#salts"><span class="mi">🧂</span>Himalayan Salts</a><a href="/products#grains"><span class="mi">🌾</span>Grains</a><a href="/products#snacks"><span class="mi">🍬</span>Snacks</a><hr class="drop-divider"><a href="/products" style="color:#1d6b45;font-weight:600">View All →</a></div>
+      </div>
+      <a href="/about" class="nav-link">About</a>
+      <a href="/gifting" class="nav-link active">Gifting</a>
+      <a href="/recipes" class="nav-link">Recipes</a>
+      <a href="/contact" class="nav-link">Contact</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <a href="/products" class="shop-btn"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Shop Now<span id="cart-badge">0</span></a>
+      <button onclick="toggleMobile()" class="lg:hidden" style="width:36px;height:36px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:none;border:none;cursor:pointer"><span class="ham-line" id="h1"></span><span class="ham-line" id="h2"></span><span class="ham-line" id="h3" style="width:14px"></span></button>
+    </div>
+  </div>
+</nav>
+<div id="mobile-menu" style="position:fixed;inset-y:0;right:0;width:300px;z-index:4000;background:var(--cream);box-shadow:-4px 0 40px rgba(0,0,0,.12)">
+  <div style="padding:80px 32px 32px;display:flex;flex-direction:column;gap:20px">
+    <a href="/" class="font-display font-bold text-2xl no-underline" style="color:#0f1f3d">Home</a>
+    <a href="/products" class="font-display font-bold text-2xl no-underline" style="color:#0f1f3d">Products</a>
+    <a href="/about" class="font-display font-bold text-2xl no-underline" style="color:#0f1f3d">About</a>
+    <a href="/gifting" class="font-display font-bold text-2xl no-underline" style="color:#1d6b45">Gifting</a>
+    <a href="/recipes" class="font-display font-bold text-2xl no-underline" style="color:#0f1f3d">Recipes</a>
+    <a href="/contact" class="font-display font-bold text-2xl no-underline" style="color:#0f1f3d">Contact</a>
+    <a href="https://wa.me/919999999999" target="_blank" style="display:flex;align-items:center;gap:10px;background:#25d366;color:#fff;padding:12px 20px;border-radius:50px;font-weight:600;font-size:14px;text-decoration:none;margin-top:8px">💬 WhatsApp Order</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="noise" style="position:relative;padding:100px 24px 80px;overflow:hidden;background:linear-gradient(135deg,#0f1f3d,#1e3a6b)">
+  <div style="position:absolute;inset:0;pointer-events:none">
+    <div class="f-float" style="position:absolute;width:320px;height:320px;border-radius:50%;opacity:.18;background:radial-gradient(circle,#f0c96e,transparent);top:-60px;right:15%"></div>
+    <div style="position:absolute;inset:0;opacity:.05;background-image:repeating-linear-gradient(45deg,transparent,transparent 20px,rgba(201,146,42,1) 20px,rgba(201,146,42,1) 21px)"></div>
+  </div>
+  <div style="position:relative;max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:48px;justify-content:space-between">
+    <div style="flex:1;min-width:280px">
+      <div style="font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#f0c96e;margin-bottom:16px">Corporate & Festive Gifting</div>
+      <h1 class="font-display font-black anim-up" style="font-size:clamp(2.2rem,5vw,3.8rem);color:#fff;line-height:1.1;margin-bottom:18px">Gift Pure <em class="italic grad-text-gold">Happiness</em><br>This Season</h1>
+      <p class="anim-up d1" style="color:rgba(255,255,255,.65);font-size:15px;line-height:1.75;max-width:500px;margin-bottom:24px">Riwaayat Arabian Dates in luxury navy-gold box packaging — the perfect corporate gift. Minimum 20 boxes. Custom branding available.</p>
+      <div class="anim-up d2" style="display:flex;flex-wrap:wrap;gap:10px">
+        <span style="padding:7px 16px;border-radius:50px;font-size:13px;font-weight:500;border:1px solid #f59e0b;color:#fcd34d">🪔 Diwali</span>
+        <span style="padding:7px 16px;border-radius:50px;font-size:13px;font-weight:500;border:1px solid #f59e0b;color:#fcd34d">🌙 Eid</span>
+        <span style="padding:7px 16px;border-radius:50px;font-size:13px;font-weight:500;border:1px solid #f59e0b;color:#fcd34d">💼 Corporate</span>
+        <span style="padding:7px 16px;border-radius:50px;font-size:13px;font-weight:500;border:1px solid #f59e0b;color:#fcd34d">💍 Weddings</span>
+        <span style="padding:7px 16px;border-radius:50px;font-size:13px;font-weight:500;border:1px solid #f59e0b;color:#fcd34d">🎂 Birthdays</span>
+      </div>
+    </div>
+    <div style="text-align:center;flex-shrink:0">
+      <div class="f-float" style="font-size:110px;line-height:1;margin-bottom:24px">🎁</div>
+      <a href="#enquiry" style="display:inline-block;padding:14px 32px;border-radius:50px;font-weight:700;font-size:15px;text-decoration:none;background:linear-gradient(135deg,#c9922a,#f0c96e);color:#0f1f3d;transition:transform .25s" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">Get a Bulk Quote →</a>
+    </div>
+  </div>
+</div>
+
+<!-- WHY GIFTING -->
+<div style="padding:80px 24px;background:#fff">
+  <div class="max-w-7xl mx-auto">
+    <div style="text-align:center;margin-bottom:52px">
+      <div style="font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#1d6b45;margin-bottom:12px" class="anim-up">Our Star Gift Product</div>
+      <h2 class="font-display font-black anim-up d1" style="font-size:clamp(1.8rem,4vw,3rem);color:#0d0d0d">Riwaayat Arabian <em class="italic" style="color:#c9922a">Dates Gift Box</em></h2>
+    </div>
+    <div class="grid lg:grid-cols-2 gap-16 items-center" style="margin-bottom:64px">
+      <div class="anim-up d1" style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div style="border-radius:24px;padding:36px;text-align:center;background:linear-gradient(135deg,#1a237e,#283593)"><div style="font-size:3rem;margin-bottom:10px">🌙</div><div style="color:#fff;font-weight:600;font-size:14px">Medjool Dates</div><div style="color:rgba(255,255,255,.5);font-size:12px;margin-top:4px">Premium Box</div></div>
+        <div style="border-radius:24px;padding:36px;text-align:center;background:linear-gradient(135deg,#4e342e,#6d4c41)"><div style="font-size:3rem;margin-bottom:10px">✨</div><div style="color:#fff;font-weight:600;font-size:14px">Sukkari Dates</div><div style="color:rgba(255,255,255,.5);font-size:12px;margin-top:4px">Luxury Pouch</div></div>
+        <div style="border-radius:24px;padding:28px;text-align:center;grid-column:span 2;background:linear-gradient(135deg,#c9922a,#f0c96e)"><div style="font-size:2.5rem;margin-bottom:8px">👑</div><div style="color:#0f1f3d;font-weight:700;font-size:15px">Custom Hampers</div><div style="color:rgba(15,31,61,.6);font-size:13px;margin-top:4px">Mix & match · your brand</div></div>
+      </div>
+      <div class="anim-right d2">
+        <div style="font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#c9922a;margin-bottom:14px">Why Choose Our Gift Box?</div>
+        <h2 class="font-display font-black" style="font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.2;color:#0d0d0d;margin-bottom:20px">A Gift That Says <em class="italic" style="color:#c9922a">We Care</em></h2>
+        <p style="color:#4b5563;font-size:14.5px;line-height:1.8;margin-bottom:24px">Our premium Riwaayat dates come in an exquisite navy-gold gift box that radiates luxury. High in energy, minerals, and fibre — a gift that is both indulgent and wholesome.</p>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:28px">
+          <div style="display:flex;align-items:center;gap:12px;font-size:14px;color:#374151"><span style="width:24px;height:24px;border-radius:50%;background:#1d6b45;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0">✓</span>Custom logo & company name on packaging</div>
+          <div style="display:flex;align-items:center;gap:12px;font-size:14px;color:#374151"><span style="width:24px;height:24px;border-radius:50%;background:#1d6b45;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0">✓</span>Minimum 20 boxes — bulk discounts available</div>
+          <div style="display:flex;align-items:center;gap:12px;font-size:14px;color:#374151"><span style="width:24px;height:24px;border-radius:50%;background:#1d6b45;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0">✓</span>Pan India delivery, securely packaged</div>
+          <div style="display:flex;align-items:center;gap:12px;font-size:14px;color:#374151"><span style="width:24px;height:24px;border-radius:50%;background:#1d6b45;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0">✓</span>Multiple date varieties to choose from</div>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a href="#enquiry" style="padding:13px 28px;border-radius:50px;font-weight:700;font-size:14px;text-decoration:none;background:linear-gradient(135deg,#c9922a,#f0c96e);color:#0f1f3d;transition:transform .25s" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">Get Bulk Quote</a>
+          <a href="https://wa.me/919999999999?text=Hi! I want to enquire about corporate gifting" target="_blank" style="display:flex;align-items:center;gap:8px;padding:13px 24px;border-radius:50px;font-weight:700;font-size:14px;background:#25d366;color:#fff;text-decoration:none;transition:opacity .2s" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">💬 WhatsApp Now</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- OCCASIONS -->
+    <div style="text-align:center;margin-bottom:28px"><h2 class="font-display font-black anim-up" style="font-size:clamp(1.5rem,3vw,2.2rem);color:#0d0d0d">Perfect for Every <em class="italic" style="color:#c9922a">Occasion</em></h2></div>
+    <div class="grid grid-cols-3 md:grid-cols-6 gap-4" style="margin-bottom:72px">
+      <div class="anim-up d1" style="background:#faf7f2;border-radius:20px;padding:24px 16px;text-align:center;transition:all .25s;cursor:default" onmouseover="this.style.boxShadow='0 8px 30px rgba(0,0,0,.1)';this.style.transform='translateY(-4px)'" onmouseout="this.style.boxShadow='none';this.style.transform='none'"><div style="font-size:2.2rem;margin-bottom:10px">🪔</div><div style="font-weight:600;font-size:13px">Diwali</div></div>
+      <div class="anim-up d2" style="background:#faf7f2;border-radius:20px;padding:24px 16px;text-align:center;transition:all .25s;cursor:default" onmouseover="this.style.boxShadow='0 8px 30px rgba(0,0,0,.1)';this.style.transform='translateY(-4px)'" onmouseout="this.style.boxShadow='none';this.style.transform='none'"><div style="font-size:2.2rem;margin-bottom:10px">🌙</div><div style="font-weight:600;font-size:13px">Eid</div></div>
+      <div class="anim-up d3" style="background:#faf7f2;border-radius:20px;padding:24px 16px;text-align:center;transition:all .25s;cursor:default" onmouseover="this.style.boxShadow='0 8px 30px rgba(0,0,0,.1)';this.style.transform='translateY(-4px)'" onmouseout="this.style.boxShadow='none';this.style.transform='none'"><div style="font-size:2.2rem;margin-bottom:10px">💼</div><div style="font-weight:600;font-size:13px">Corporate</div></div>
+      <div class="anim-up d4" style="background:#faf7f2;border-radius:20px;padding:24px 16px;text-align:center;transition:all .25s;cursor:default" onmouseover="this.style.boxShadow='0 8px 30px rgba(0,0,0,.1)';this.style.transform='translateY(-4px)'" onmouseout="this.style.boxShadow='none';this.style.transform='none'"><div style="font-size:2.2rem;margin-bottom:10px">💍</div><div style="font-weight:600;font-size:13px">Weddings</div></div>
+      <div class="anim-up d5" style="background:#faf7f2;border-radius:20px;padding:24px 16px;text-align:center;transition:all .25s;cursor:default" onmouseover="this.style.boxShadow='0 8px 30px rgba(0,0,0,.1)';this.style.transform='translateY(-4px)'" onmouseout="this.style.boxShadow='none';this.style.transform='none'"><div style="font-size:2.2rem;margin-bottom:10px">🙏</div><div style="font-weight:600;font-size:13px">Pooja</div></div>
+      <div class="anim-up d6" style="background:#faf7f2;border-radius:20px;padding:24px 16px;text-align:center;transition:all .25s;cursor:default" onmouseover="this.style.boxShadow='0 8px 30px rgba(0,0,0,.1)';this.style.transform='translateY(-4px)'" onmouseout="this.style.boxShadow='none';this.style.transform='none'"><div style="font-size:2.2rem;margin-bottom:10px">🎂</div><div style="font-weight:600;font-size:13px">Birthdays</div></div>
+    </div>
+
+    <!-- ENQUIRY FORM -->
+    <div id="enquiry" class="anim-up" style="border-radius:28px;padding:52px;background:linear-gradient(135deg,#faf7f2,#f0f9f4)">
+      <h3 class="font-display font-bold" style="font-size:1.7rem;color:#0d0d0d;text-align:center;margin-bottom:8px">Request a <em class="italic" style="color:#1d6b45">Bulk Quote</em></h3>
+      <p style="text-align:center;color:#6b7280;font-size:14px;margin-bottom:36px">We'll get back to you within 24 hours with a custom quote.</p>
+      <form onsubmit="submitGiftingForm(event)" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <input type="text" placeholder="Your Name *" required class="form-input" style="padding:13px 18px;border-radius:12px;border:1.5px solid #e5e7eb;font-size:14px;font-family:inherit;background:#fff">
+        <input type="text" placeholder="Company Name" class="form-input" style="padding:13px 18px;border-radius:12px;border:1.5px solid #e5e7eb;font-size:14px;font-family:inherit;background:#fff">
+        <input type="email" placeholder="Email Address *" required class="form-input" style="padding:13px 18px;border-radius:12px;border:1.5px solid #e5e7eb;font-size:14px;font-family:inherit;background:#fff">
+        <input type="tel" placeholder="WhatsApp Number *" required class="form-input" style="padding:13px 18px;border-radius:12px;border:1.5px solid #e5e7eb;font-size:14px;font-family:inherit;background:#fff">
+        <select class="form-input" style="padding:13px 18px;border-radius:12px;border:1.5px solid #e5e7eb;font-size:14px;font-family:inherit;background:#fff;color:#374151">
+          <option>Select Occasion</option>
+          <option>Diwali</option><option>Eid</option><option>Corporate Event</option>
+          <option>Wedding</option><option>Birthday</option><option>Other</option>
+        </select>
+        <input type="number" placeholder="Quantity (min 20 boxes)" min="20" class="form-input" style="padding:13px 18px;border-radius:12px;border:1.5px solid #e5e7eb;font-size:14px;font-family:inherit;background:#fff">
+        <textarea placeholder="Special requirements or message..." rows="3" class="form-input" style="grid-column:span 2;padding:13px 18px;border-radius:12px;border:1.5px solid #e5e7eb;font-size:14px;font-family:inherit;background:#fff;resize:none"></textarea>
+        <div style="grid-column:span 2;text-align:center">
+          <button type="submit" style="padding:15px 48px;border-radius:50px;font-weight:700;font-size:15px;background:#1d6b45;color:#fff;border:none;cursor:pointer;transition:transform .2s,box-shadow .2s" onmouseover="this.style.transform='scale(1.04)';this.style.boxShadow='0 8px 24px rgba(29,107,69,.4)'" onmouseout="this.style.transform='scale(1)';this.style.boxShadow='none'">Send Enquiry 🎁</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer style="background:#0d0d0d;padding:48px 24px 28px">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid md:grid-cols-3 gap-8" style="margin-bottom:36px">
+      <div><div class="font-display font-bold text-xl" style="color:#fff;margin-bottom:10px">Shuddh <span style="color:#1d6b45">Food</span></div><p style="color:rgba(255,255,255,.5);font-size:13px">Premium natural foods sourced with integrity.</p></div>
+      <div><h4 style="color:#fff;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px">Quick Links</h4><div style="display:flex;flex-direction:column;gap:10px;font-size:13px"><a href="/products" style="color:rgba(255,255,255,.5)">Products</a><a href="/about" style="color:rgba(255,255,255,.5)">About</a><a href="/contact" style="color:rgba(255,255,255,.5)">Contact</a></div></div>
+      <div><h4 style="color:#fff;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px">Contact</h4><p style="color:rgba(255,255,255,.5);font-size:13px;line-height:1.9">📞 +91 99999 99999<br>📧 hello@shuddhfood.com</p></div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,.08);padding-top:20px;text-align:center;font-size:12px;color:rgba(255,255,255,.25)">© 2025 Shuddh Food. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="/app.js"></script>
+<script>document.addEventListener('DOMContentLoaded',()=>{sharedInit();})</script>
+</body>
+</html>
